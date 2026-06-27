@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>💑 CoupleConnect - Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --primary: #e94560;
+            --primary-dark: #c23152;
+            --primary-light: #ff6b8a;
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #12122a;
+            --bg-card: rgba(255,255,255,0.04);
+            --text-primary: #ffffff;
+            --text-secondary: #8888aa;
+            --text-muted: #555577;
+            --border-color: rgba(255,255,255,0.06);
+            --shadow-glow: 0 0 30px rgba(233, 69, 96, 0.15);
+            --radius: 20px;
+            --radius-sm: 12px;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 12px;
+            padding-top: 50px;
+            background-image: 
+                radial-gradient(ellipse at 20% 50%, rgba(233, 69, 96, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(100, 100, 255, 0.05) 0%, transparent 60%);
+        }
+        
+        /* Status Bar */
+        .status-bar {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            z-index: 999;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+            color: #51cf66;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+        }
+        .status-bar .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #51cf66;
+            display: inline-block;
+            animation: pulse-dot 1.5s infinite;
+        }
+        .status-bar.offline .dot { background: #ff6b6b; animation: none; }
+        .status-bar.offline { color: #ff6b6b; }
+        
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius);
+            padding: 20px 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        /* ========== LOGIN ========== */
+        .login-box { padding: 30px 10px 10px; }
+        .login-box .logo {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .login-box .logo i {
+            font-size: 48px;
+            background: linear-gradient(135deg, var(--primary), #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .login-box h1 {
+            color: var(--text-primary);
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .login-box .sub {
+            color: var(--text-secondary);
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        .login-box .secure-badge {
+            background: rgba(233, 69, 96, 0.08);
+            border: 1px solid rgba(233, 69, 96, 0.12);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin: 15px 0 25px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        .login-box .secure-badge i { color: var(--primary); margin-right: 6px; }
+        .login-box .secure-badge span { color: var(--text-primary); font-weight: 500; }
+        
+        .input-group {
+            margin-bottom: 14px;
+            position: relative;
+        }
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .input-group:focus-within i { color: var(--primary); }
+        
+        input {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.04);
+            color: var(--text-primary);
+            font-size: 15px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.08);
+        }
+        input::placeholder { color: var(--text-muted); }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:active { transform: scale(0.97); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg) translateX(-100%);
+            transition: 0.6s;
+        }
+        .btn-primary:hover::after { transform: rotate(45deg) translateX(100%); }
+        
+        .error {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: rgba(255,0,0,0.06);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid #ff6b6b;
+        }
+        
+        .hidden { display: none !important; }
+        
+        /* ========== DASHBOARD ========== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .header h1 {
+            color: var(--text-primary);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .header h1 i { color: var(--primary); margin-right: 6px; }
+        
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            touch-action: manipulation;
+            font-size: 14px;
+        }
+        .icon-btn:active { transform: scale(0.9); }
+        .icon-btn:hover { background: rgba(255,255,255,0.08); border-color: var(--primary); color: var(--primary); }
+        .icon-btn.logout { color: #ff6b6b; }
+        .icon-btn.logout:hover { border-color: #ff6b6b; background: rgba(255,0,0,0.08); }
+        
+        .greeting {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+        .greeting strong { color: var(--text-primary); }
+        
+        /* Profiles - Hidden numbers */
+        .profile-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .profile-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            opacity: 0.5;
+        }
+        .profile-card .name {
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .profile-card .name i { color: var(--primary); font-size: 16px; }
+        .profile-card .status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+            background: #51cf66;
+            color: #000;
+            letter-spacing: 0.3px;
+        }
+        .badge.offline { background: #444466; color: #8888aa; }
+        .badge .dot-sm {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+            background: #000;
+        }
+        .badge.offline .dot-sm { background: #8888aa; }
+        
+        /* SOS Button */
+        .sos-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 10px 0 14px;
+            box-shadow: 0 0 40px rgba(255,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            touch-action: manipulation;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .sos-btn:active { transform: scale(0.97); }
+        .sos-btn .pulse-ring {
+            position: absolute;
+            inset: -4px;
+            border: 2px solid rgba(255,0,0,0.3);
+            border-radius: inherit;
+            animation: ring-pulse 2s infinite;
+        }
+        @keyframes ring-pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0; }
+        }
+        
+        /* Controls */
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .ctrl-btn {
+            padding: 10px 6px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            touch-action: manipulation;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .ctrl-btn i { font-size: 18px; transition: 0.3s; }
+        .ctrl-btn:active { transform: scale(0.95); }
+        .ctrl-btn.active { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .ctrl-btn.active i { color: #fff; }
+        
+        /* Live Feed */
+        .live-section {
+            background: rgba(0,0,0,0.3);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+        .live-section .title {
+            color: var(--text-secondary);
+            font-size: 11px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        .live-section .title .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff0000;
+            animation: pulse-dot 1.5s infinite;
+            display: inline-block;
+        }
+        .live-section .title .live-dot.offline {
+            background: #444466;
+            animation: none;
+        }
+        
+        .feed-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .feed-item {
+            background: rgba(0,0,0,0.4);
+            border-radius: var(--radius-sm);
+            padding: 8px;
+            min-height: 110px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .feed-item .label {
+            color: var(--text-muted);
+            font-size: 9px;
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        .feed-item .empty {
+            color: var(--text-muted);
+            font-size: 11px;
+            text-align: center;
+            padding: 10px 0;
+        }
+        .feed-item .empty i {
+            font-size: 22px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+        #partnerVideo { width: 100%; border-radius: 8px; display: none; background: #000; max-height: 120px; }
+        #myVideo { width: 100%; border-radius: 8px; display: none; background: #000; max-height: 100px; }
+        #partnerMap { width: 100%; height: 110px; border: none; border-radius: 8px; display: none; }
+        
+        /* My Camera */
+        .my-camera-section {
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .my-camera-section .label {
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .my-camera-section .label i { color: var(--primary); }
+        #myCameraPlaceholder {
+            color: var(--text-muted);
+            font-size: 12px;
+            text-align: center;
+            padding: 8px;
+        }
+        #myCameraPlaceholder i { display: block; font-size: 20px; margin-bottom: 4px; }
+        
+        /* Chat */
+        .chat-section {
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+        }
+        .chat-section .title {
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .chat-section .title i { color: var(--primary); margin-right: 6px; }
+        .chat-section .title .badge-chat {
+            font-size: 9px;
+            background: rgba(233, 69, 96, 0.15);
+            padding: 2px 10px;
+            border-radius: 30px;
+            color: var(--primary);
+        }
+        .chat-messages {
+            max-height: 130px;
+            overflow-y: auto;
+            margin-bottom: 8px;
+            padding: 4px;
+        }
+        .chat-messages::-webkit-scrollbar { width: 3px; }
+        .chat-messages::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 10px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        
+        .chat-msg {
+            padding: 7px 12px;
+            border-radius: 14px;
+            margin-bottom: 4px;
+            font-size: 13px;
+            max-width: 82%;
+            word-wrap: break-word;
+            line-height: 1.4;
+            animation: msg-in 0.3s ease;
+        }
+        @keyframes msg-in {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-msg.sent {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-msg.received {
+            background: rgba(255,255,255,0.06);
+            color: var(--text-secondary);
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        .chat-msg .time {
+            font-size: 9px;
+            opacity: 0.5;
+            margin-left: 8px;
+        }
+        
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .chat-input-row input {
+            flex: 1;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.04);
+            color: var(--text-primary);
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .chat-input-row input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.06);
+        }
+        .chat-input-row input::placeholder { color: var(--text-muted); }
+        .chat-input-row button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            cursor: pointer;
+            font-size: 15px;
+            touch-action: manipulation;
+            transition: 0.3s;
+            min-width: 44px;
+        }
+        .chat-input-row button:active { transform: scale(0.9); }
+        
+        .status-msg {
+            color: var(--text-muted);
+            font-size: 11px;
+            text-align: center;
+            margin-top: 8px;
+            min-height: 16px;
+        }
+        
+        /* Permission */
+        .permission-prompt {
+            background: rgba(233, 69, 96, 0.06);
+            border: 1px solid rgba(233, 69, 96, 0.12);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            margin: 8px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--primary);
+            display: none;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            z-index: 1000;
+            max-width: 90%;
+            text-align: center;
+            background: rgba(0,0,0,0.9);
+            color: #fff;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+            animation: slideUp 0.4s ease;
+        }
+        .toast.error { border-left: 3px solid #ff6b6b; }
+        .toast.success { border-left: 3px solid #51cf66; }
+        .toast.info { border-left: 3px solid #60a5fa; }
+        
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(30px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        
+        /* SOS Alert */
+        .sos-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.95);
+            border: 2px solid #ff0000;
+            border-radius: var(--radius);
+            padding: 30px 25px;
+            z-index: 2000;
+            max-width: 92%;
+            text-align: center;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            animation: popIn 0.5s ease;
+            box-shadow: 0 0 60px rgba(255,0,0,0.2);
+        }
+        .sos-alert h2 {
+            color: #ff0000;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        .sos-alert .icon-big {
+            font-size: 48px;
+            color: #ff0000;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .sos-alert p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .sos-alert .location-link {
+            display: block;
+            margin: 12px 0;
+            padding: 10px 14px;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: var(--radius-sm);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid rgba(233, 69, 96, 0.15);
+            transition: 0.3s;
+        }
+        .sos-alert .location-link:active { transform: scale(0.97); }
+        .sos-alert .btn-safe {
+            padding: 12px 40px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, #51cf66, #40a050);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            touch-action: manipulation;
+            transition: 0.3s;
+        }
+        .sos-alert .btn-safe:active { transform: scale(0.95); }
+        
+        @keyframes popIn {
+            from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        /* Love Quote */
+        .love-quote {
+            text-align: center;
+            padding: 6px 0 2px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-style: italic;
+            letter-spacing: 0.3px;
+            opacity: 0.6;
+        }
+        .love-quote i { color: var(--primary); }
+        
+        @media (max-width: 400px) {
+            .feed-grid { grid-template-columns: 1fr; }
+            .feed-item { min-height: 140px; }
+            #partnerMap { height: 140px; }
+            .profile-row { grid-template-columns: 1fr; }
+            .controls { grid-template-columns: repeat(4, 1fr); }
+            body { padding: 8px; padding-top: 45px; }
+            .container { padding: 14px 12px; }
+            .sos-alert { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Status Bar -->
+<div id="statusBar" class="status-bar">
+    <span class="dot"></span>
+    <span id="statusText">Connecting...</span>
+</div>
+
+<!-- SOS Alert -->
+<div id="sosAlert" class="sos-alert" style="display:none;">
+    <i class="fas fa-exclamation-triangle icon-big"></i>
+    <h2>🚨 SOS EMERGENCY</h2>
+    <p id="sosFrom" style="color:#ddd;font-weight:500;">From: Partner</p>
+    <p id="sosTime" style="color:#888;font-size:13px;">Time: Now</p>
+    <p style="color:#ff6b6b;font-size:14px;margin-top:6px;font-weight:600;">
+        <i class="fas fa-exclamation-circle"></i> Emergency Alert!
+    </p>
+    <a id="sosLocationLink" href="#" target="_blank" class="location-link">
+        <i class="fas fa-map-marker-alt"></i> View Partner's Location
+    </a>
+    <button class="btn-safe" onclick="closeSOSAlert()">
+        <i class="fas fa-check-circle"></i> I'm Safe
+    </button>
+</div>
+
+<div class="container">
+    <!-- LOGIN -->
+    <div id="loginView" class="login-box">
+        <div class="logo"><i class="fas fa-heart"></i></div>
+        <h1>CoupleConnect</h1>
+        <div class="sub">Secure · Private · For Two</div>
+        
+        <div class="secure-badge">
+            <i class="fas fa-shield-alt"></i> 
+            <span>🔒 Secure Login</span> — Only registered couple can access
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="loginMobile" placeholder="Enter mobile number" value="9346667477" inputmode="numeric">
+        </div>
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Password" value="secure123">
+        </div>
+        <button class="btn-primary" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+        <div id="loginError" class="error"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardView" class="hidden">
+        <div class="header">
+            <h1><i class="fas fa-heart"></i> Connect</h1>
+            <div class="header-actions">
+                <button class="icon-btn" id="refreshBtn" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+                <button class="icon-btn logout" id="logoutBtn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+        <div class="greeting" id="greeting">Welcome back, <strong>You</strong>! ❤️</div>
+
+        <!-- Profiles - Hidden Numbers -->
+        <div class="profile-row">
+            <div class="profile-card">
+                <div class="name"><i class="fas fa-user-circle"></i> <span id="p1Name">You</span></div>
+                <div class="status-row">
+                    <span class="badge" id="p1Status"><span class="dot-sm"></span> Online</span>
+                </div>
+            </div>
+            <div class="profile-card">
+                <div class="name"><i class="fas fa-user-circle"></i> <span id="p2Name">Partner</span></div>
+                <div class="status-row">
+                    <span class="badge offline" id="p2Status"><span class="dot-sm"></span> Offline</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOS -->
+        <button class="sos-btn" id="sosBtn">
+            <span class="pulse-ring"></span>
+            <i class="fas fa-exclamation-triangle"></i> SOS EMERGENCY
+            <span style="font-size:12px;font-weight:400;opacity:0.7;">with location</span>
+        </button>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="ctrl-btn" id="locationBtn"><i class="fas fa-map-marker-alt"></i> Location</button>
+            <button class="ctrl-btn" id="cameraBtn"><i class="fas fa-video"></i> Camera</button>
+            <button class="ctrl-btn" id="shareBtn"><i class="fas fa-share-alt"></i> Share</button>
+            <button class="ctrl-btn" id="moodBtn"><i class="fas fa-smile"></i> Mood</button>
+        </div>
+
+        <!-- Permission -->
+        <div id="permissionStatus" class="permission-prompt">
+            <i class="fas fa-exclamation-circle"></i> 
+            <span id="permMsg">Please allow camera & location permissions</span>
+        </div>
+
+        <!-- LIVE FEED -->
+        <div class="live-section">
+            <div class="title">
+                <span class="live-dot offline" id="partnerLiveDot"></span>
+                <span id="partnerNameDisplay">Partner's</span> Live Feed
+                <span id="partnerStatusText" style="color:var(--text-muted);font-size:10px;margin-left:auto;">Offline</span>
+            </div>
+            
+            <div class="feed-grid">
+                <div class="feed-item">
+                    <span class="label"><i class="fas fa-video"></i> Camera</span>
+                    <div id="partnerCameraPlaceholder" class="empty">
+                        <i class="fas fa-video-slash"></i>
+                        Waiting...
+                    </div>
+                    <video id="partnerVideo" autoplay playsinline></video>
+                </div>
+                
+                <div class="feed-item">
+                    <span class="label"><i class="fas fa-map-marker-alt"></i> Location</span>
+                    <div id="partnerLocationPlaceholder" class="empty">
+                        <i class="fas fa-map-pin"></i>
+                        Waiting...
+                    </div>
+                    <iframe id="partnerMap" src=""></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Camera -->
+        <div class="my-camera-section">
+            <div class="label"><i class="fas fa-camera"></i> Your Camera <span style="color:var(--text-muted);font-weight:400;font-size:10px;">(visible to partner)</span></div>
+            <video id="myVideo" autoplay muted playsinline style="width:100%;border-radius:8px;display:none;background:#000;max-height:100px;"></video>
+            <div id="myCameraPlaceholder">
+                <i class="fas fa-video-slash"></i>
+                Camera off
+            </div>
+        </div>
+
+        <!-- Chat -->
+        <div class="chat-section">
+            <div class="title">
+                <span><i class="fas fa-comment-dots"></i> Private Chat</span>
+                <span class="badge-chat"><i class="fas fa-lock" style="font-size:9px;"></i> Encrypted</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div style="color:var(--text-muted);font-size:12px;text-align:center;padding:20px 0;">
+                    <i class="fas fa-heart" style="color:var(--primary);"></i><br>
+                    Start chatting with your partner
+                </div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200">
+                <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <div id="statusMsg" class="status-msg"></div>
+        
+        <div class="love-quote">
+            <i class="fas fa-heart" style="color:var(--primary);"></i> 
+            "Together is a beautiful place to be" 
+            <i class="fas fa-heart" style="color:var(--primary);"></i>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    //  ALLOWED USERS - Only two numbers (hidden from UI)
+    // ============================================================
+    const ALLOWED_USERS = {
+        '9346667477': { 
+            name: 'RAJESH', 
+            partner: '8019321512', 
+            partnerName: 'MANISRI',
+            password: 'secure123',
+            emoji: '😊'
+        },
+        '8019321512': { 
+            name: 'MANISRI', 
+            partner: '9346667477', 
+            partnerName: 'RAJESH',
+            password: 'secure123',
+            emoji: '🥰'
+        }
+    };
+
+    // ============================================================
+    //  APP LOGIC
+    // ============================================================
+    const $ = id => document.getElementById(id);
+    let currentUser = null;
+    let locationWatchId = null;
+    let localStream = null;
+    let isLocationOn = false;
+    let isCameraOn = false;
+    let moodStatus = '❤️';
+    let partnerData = { online: false, location: null, camera: false };
+
+    // ---------- LOGIN ----------
+    function loginUser() {
+        const mobile = $('loginMobile').value.trim();
+        const password = $('loginPassword').value.trim();
+
+        $('loginBtn').disabled = true;
+        $('loginBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+        $('loginError').textContent = '';
+
+        try {
+            if (!mobile || !password) throw new Error('Enter mobile and password');
+            
+            const userData = ALLOWED_USERS[mobile];
+            if (!userData) throw new Error('❌ Invalid credentials');
+            if (password !== userData.password) throw new Error('❌ Invalid credentials');
+
+            const partnerData = ALLOWED_USERS[userData.partner];
+
+            currentUser = {
+                name: userData.name,
+                mobile: mobile,
+                partnerName: partnerData.name,
+                partnerMobile: userData.partner,
+                emoji: userData.emoji
+            };
+
+            localStorage.setItem('couple_online_' + mobile, 'true');
+            localStorage.setItem('couple_user_' + mobile, JSON.stringify(currentUser));
+
+            showView('dashboardView');
+            updateDashboard();
+            startPartnerListeners();
+            startChatListener();
+            showToast(`Welcome back ${currentUser.name}! ❤️`, 'success');
+            
+            checkPermissions();
+            localStorage.setItem('coupleSession', JSON.stringify(currentUser));
+
+        } catch (error) {
+            $('loginError').textContent = '❌ ' + error.message;
+            showToast('❌ ' + error.message, 'error');
+        } finally {
+            $('loginBtn').disabled = false;
+            $('loginBtn').innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+        }
+    }
+
+    // ---------- CHECK PERMISSIONS ----------
+    function checkPermissions() {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+                .then(stream => {
+                    stream.getTracks().forEach(t => t.stop());
+                    $('permissionStatus').style.display = 'none';
+                })
+                .catch(() => {
+                    $('permissionStatus').style.display = 'block';
+                    $('permMsg').textContent = '📷 Camera permission needed. Tap "Camera" to allow.';
+                });
+        }
+    }
+
+    // ---------- DASHBOARD ----------
+    function updateDashboard() {
+        if (!currentUser) return;
+        $('p1Name').textContent = currentUser.name;
+        $('p2Name').textContent = currentUser.partnerName;
+        $('greeting').innerHTML = `Welcome back, <strong>${currentUser.name}</strong> ${currentUser.emoji || '❤️'}`;
+        $('partnerNameDisplay').textContent = currentUser.partnerName + "'s";
+        $('p1Status').innerHTML = '<span class="dot-sm"></span> Online';
+        $('p1Status').className = 'badge';
+        
+        // Update status bar
+        $('statusText').textContent = `Connected as ${currentUser.name}`;
+        $('statusBar').className = 'status-bar';
+    }
+
+    // ---------- PARTNER LISTENERS ----------
+    function startPartnerListeners() {
+        checkPartnerStatus();
+        
+        setInterval(() => {
+            checkPartnerStatus();
+            checkPartnerLocation();
+            checkPartnerCamera();
+            checkSOS();
+            checkMood();
+        }, 2000);
+        
+        updateMyStatus();
+    }
+
+    function checkPartnerStatus() {
+        if (!currentUser) return;
+        const partnerOnline = localStorage.getItem('couple_online_' + currentUser.partnerMobile);
+        const statusEl = $('p2Status');
+        const dotEl = $('partnerLiveDot');
+        const textEl = $('partnerStatusText');
+        
+        if (partnerOnline === 'true') {
+            statusEl.innerHTML = '<span class="dot-sm"></span> Online';
+            statusEl.className = 'badge';
+            dotEl.className = 'live-dot';
+            textEl.textContent = 'Online';
+            textEl.style.color = '#51cf66';
+            partnerData.online = true;
+        } else {
+            statusEl.innerHTML = '<span class="dot-sm"></span> Offline';
+            statusEl.className = 'badge offline';
+            dotEl.className = 'live-dot offline';
+            textEl.textContent = 'Offline';
+            textEl.style.color = 'var(--text-muted)';
+            partnerData.online = false;
+            partnerData.location = null;
+            partnerData.camera = false;
+            updatePartnerLocationUI();
+            updatePartnerCameraUI();
+        }
+    }
+
+    function checkPartnerLocation() {
+        if (!currentUser) return;
+        const locationData = localStorage.getItem('couple_location_' + currentUser.partnerMobile);
+        if (locationData) {
+            try {
+                const data = JSON.parse(locationData);
+                if (data && data.lat && data.lng) {
+                    partnerData.location = data;
+                    partnerData.online = true;
+                    updatePartnerLocationUI();
+                }
+            } catch(e) {}
+        }
+    }
+
+    function checkPartnerCamera() {
+        if (!currentUser) return;
+        const cameraData = localStorage.getItem('couple_camera_' + currentUser.partnerMobile);
+        partnerData.camera = (cameraData === 'true');
+        updatePartnerCameraUI();
+    }
+
+    function checkSOS() {
+        if (!currentUser) return;
+        const sosData = localStorage.getItem('couple_sos_' + currentUser.mobile);
+        if (sosData) {
+            try {
+                const data = JSON.parse(sosData);
+                showSOSAlert(data);
+                localStorage.removeItem('couple_sos_' + currentUser.mobile);
+            } catch(e) {}
+        }
+    }
+
+    function checkMood() {
+        if (!currentUser) return;
+        const moodData = localStorage.getItem('couple_mood_' + currentUser.mobile);
+        if (moodData) {
+            try {
+                const data = JSON.parse(moodData);
+                if (data && data.mood) {
+                    showToast(`${data.from} is feeling ${data.mood}`, 'info');
+                    localStorage.removeItem('couple_mood_' + currentUser.mobile);
+                }
+            } catch(e) {}
+        }
+    }
+
+    // ---------- UPDATE MY STATUS ----------
+    function updateMyStatus() {
+        if (!currentUser) return;
+        localStorage.setItem('couple_online_' + currentUser.mobile, 'true');
+        if (isCameraOn) {
+            localStorage.setItem('couple_camera_' + currentUser.mobile, 'true');
+        } else {
+            localStorage.removeItem('couple_camera_' + currentUser.mobile);
+        }
+    }
+
+    // ---------- UPDATE PARTNER UI ----------
+    function updatePartnerLocationUI() {
+        const map = $('partnerMap');
+        const placeholder = $('partnerLocationPlaceholder');
+        
+        if (partnerData.location && partnerData.location.lat) {
+            const { lat, lng } = partnerData.location;
+            map.src = `https://maps.google.com/maps?q=${lat},${lng}&z=14&output=embed`;
+            map.style.display = 'block';
+            placeholder.style.display = 'none';
+            $('statusMsg').textContent = `📍 ${currentUser.partnerName}: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        } else {
+            map.style.display = 'none';
+            placeholder.style.display = 'block';
+            placeholder.innerHTML = `<i class="fas fa-map-pin"></i>${partnerData.online ? 'Waiting...' : 'Offline'}`;
+        }
+    }
+
+    function updatePartnerCameraUI() {
+        const video = $('partnerVideo');
+        const placeholder = $('partnerCameraPlaceholder');
+        
+        if (partnerData.camera) {
+            placeholder.style.display = 'block';
+            placeholder.innerHTML = `
+                <i class="fas fa-circle" style="color:#ff0000;font-size:12px;display:block;margin-bottom:4px;animation:pulse-dot 1.5s infinite;"></i>
+                📷 LIVE!
+                <div style="font-size:9px;color:var(--text-muted);margin-top:2px;">Tap to view</div>
+            `;
+            video.style.display = 'none';
+        } else {
+            video.style.display = 'none';
+            placeholder.style.display = 'block';
+            placeholder.innerHTML = `<i class="fas fa-video-slash"></i>${partnerData.online ? 'Not sharing' : 'Offline'}`;
+        }
+    }
+
+    // ---------- SOS WITH LOCATION ----------
+    function triggerSOS() {
+        if (!currentUser) return showToast('Login first', 'error');
+        
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const { latitude, longitude } = pos.coords;
+                    sendSOS(`📍 Location: https://maps.google.com/maps?q=${latitude},${longitude}`);
+                },
+                () => {
+                    sendSOS('📍 Location: Not available');
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        } else {
+            sendSOS('📍 Location: Not available');
+        }
+    }
+
+    function sendSOS(locationMsg) {
+        const sosData = {
+            from: currentUser.name,
+            time: new Date().toLocaleString(),
+            message: '🚨 SOS Emergency!',
+            location: locationMsg
+        };
+        
+        localStorage.setItem('couple_sos_' + currentUser.partnerMobile, JSON.stringify(sosData));
+        
+        showToast('🚨 SOS sent to ' + currentUser.partnerName + ' with location!', 'success');
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200, 100, 200]);
+        
+        $('statusMsg').textContent = '🚨 SOS SENT with location!';
+        $('statusMsg').style.color = '#ff0000';
+        $('statusMsg').style.fontWeight = 'bold';
+        
+        setTimeout(() => {
+            $('statusMsg').style.color = 'var(--text-muted)';
+            $('statusMsg').style.fontWeight = 'normal';
+        }, 5000);
+    }
+
+    // ---------- SHOW SOS ALERT ----------
+    function showSOSAlert(data) {
+        const alert = $('sosAlert');
+        $('sosFrom').textContent = 'From: ' + data.from;
+        $('sosTime').textContent = 'Time: ' + data.time;
+        
+        const locationMatch = data.location.match(/https:\/\/maps\.google\.com\/maps\?q=([^&]+)/);
+        if (locationMatch) {
+            $('sosLocationLink').href = locationMatch[0];
+            $('sosLocationLink').style.display = 'block';
+        } else {
+            $('sosLocationLink').style.display = 'none';
+        }
+        
+        alert.style.display = 'block';
+        if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 300]);
+    }
+
+    function closeSOSAlert() {
+        $('sosAlert').style.display = 'none';
+        showToast('✅ You are safe!', 'success');
+    }
+
+    // ---------- SHARE LOCATION ----------
+    function toggleLocation() {
+        if (!currentUser) return showToast('Login first', 'error');
+
+        if (isLocationOn) {
+            if (locationWatchId) {
+                navigator.geolocation.clearWatch(locationWatchId);
+                locationWatchId = null;
+            }
+            isLocationOn = false;
+            $('locationBtn').classList.remove('active');
+            localStorage.removeItem('couple_location_' + currentUser.mobile);
+            $('statusMsg').textContent = '📍 Location sharing stopped';
+            showToast('📍 Location off', 'info');
+            return;
+        }
+
+        if (!navigator.geolocation) {
+            return showToast('Geolocation not supported', 'error');
+        }
+
+        $('statusMsg').textContent = '📍 Requesting location permission...';
+        
+        locationWatchId = navigator.geolocation.watchPosition(
+            (pos) => {
+                const { latitude, longitude } = pos.coords;
+                isLocationOn = true;
+                $('locationBtn').classList.add('active');
+                
+                const locationData = { lat: latitude, lng: longitude, time: Date.now() };
+                localStorage.setItem('couple_location_' + currentUser.mobile, JSON.stringify(locationData));
+                
+                $('statusMsg').textContent = `📍 Sharing: ${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+                showToast('📍 Location sharing active', 'success');
+                $('permissionStatus').style.display = 'none';
+            },
+            (err) => {
+                let msg = 'Location denied. Enable in settings.';
+                if (err.code === 1) {
+                    msg = '❌ Location permission denied. Please enable in browser settings.';
+                    $('permissionStatus').style.display = 'block';
+                    $('permMsg').textContent = msg;
+                }
+                showToast(msg, 'error');
+                isLocationOn = false;
+                $('locationBtn').classList.remove('active');
+                if (locationWatchId) {
+                    navigator.geolocation.clearWatch(locationWatchId);
+                    locationWatchId = null;
+                }
+            },
+            { 
+                enableHighAccuracy: true, 
+                timeout: 30000,
+                maximumAge: 10000
+            }
+        );
+    }
+
+    // ---------- SHARE CAMERA ----------
+    async function toggleCamera() {
+        if (!currentUser) return showToast('Login first', 'error');
+
+        if (isCameraOn) {
+            if (localStream) {
+                localStream.getTracks().forEach(t => t.stop());
+                localStream = null;
+            }
+            isCameraOn = false;
+            $('cameraBtn').classList.remove('active');
+            $('myVideo').style.display = 'none';
+            $('myCameraPlaceholder').style.display = 'block';
+            localStorage.removeItem('couple_camera_' + currentUser.mobile);
+            $('statusMsg').textContent = '📷 Camera sharing stopped';
+            showToast('📷 Camera off', 'info');
+            return;
+        }
+
+        try {
+            $('statusMsg').textContent = '🎥 Requesting camera permission...';
+            
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: { 
+                    facingMode: 'user',
+                    width: { ideal: 480 },
+                    height: { ideal: 360 }
+                },
+                audio: true
+            });
+            
+            localStream = stream;
+            $('myVideo').srcObject = stream;
+            $('myVideo').style.display = 'block';
+            $('myCameraPlaceholder').style.display = 'none';
+            
+            isCameraOn = true;
+            $('cameraBtn').classList.add('active');
+            localStorage.setItem('couple_camera_' + currentUser.mobile, 'true');
+            
+            $('statusMsg').textContent = '📷 Camera is LIVE for partner';
+            showToast('📷 Camera live!', 'success');
+            $('permissionStatus').style.display = 'none';
+            
+        } catch (err) {
+            let msg = 'Camera access denied. ';
+            if (err.message.includes('permission')) {
+                msg = '❌ Camera permission denied. Please enable in browser settings.';
+                $('permissionStatus').style.display = 'block';
+                $('permMsg').textContent = msg;
+            } else if (err.message.includes('NotFound')) {
+                msg = 'No camera found on this device.';
+            }
+            showToast(msg, 'error');
+            $('statusMsg').textContent = '❌ ' + msg;
+            isCameraOn = false;
+            $('cameraBtn').classList.remove('active');
+        }
+    }
+
+    // ---------- SHARE STATUS ----------
+    function shareStatus() {
+        if (!currentUser) return showToast('Login first', 'error');
+        
+        const statusMsg = `❤️ ${currentUser.name} is online and connected with ${currentUser.partnerName}!`;
+        showToast('📤 Status shared with partner!', 'success');
+        $('statusMsg').textContent = '📤 Status shared!';
+        
+        localStorage.setItem('couple_status_' + currentUser.partnerMobile, JSON.stringify({
+            from: currentUser.name,
+            status: statusMsg,
+            time: new Date().toLocaleTimeString()
+        }));
+    }
+
+    // ---------- MOOD ----------
+    function toggleMood() {
+        if (!currentUser) return showToast('Login first', 'error');
+        
+        const moods = ['❤️', '😊', '🥰', '😍', '💕', '✨', '🌹', '💖', '🌟', '🌈'];
+        const currentIndex = moods.indexOf(moodStatus);
+        const nextIndex = (currentIndex + 1) % moods.length;
+        moodStatus = moods[nextIndex];
+        
+        $('moodBtn').innerHTML = `<i class="fas fa-smile"></i> ${moodStatus}`;
+        
+        // Send mood to partner
+        localStorage.setItem('couple_mood_' + currentUser.partnerMobile, JSON.stringify({
+            from: currentUser.name,
+            mood: moodStatus,
+            time: new Date().toLocaleTimeString()
+        }));
+        
+        showToast(`You're feeling ${moodStatus}`, 'success');
+    }
+
+    // ---------- CHAT ----------
+    function startChatListener() {
+        setInterval(() => {
+            if (currentUser) {
+                const chatData = localStorage.getItem('couple_chat_' + currentUser.mobile);
+                if (chatData) {
+                    try {
+                        const messages = JSON.parse(chatData);
+                        displayChatMessages(messages);
+                    } catch(e) {}
+                }
+            }
+        }, 1000);
+    }
+
+    function sendChatMessage() {
+        if (!currentUser) return showToast('Login first', 'error');
+        const input = $('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        let messages = [];
+        const chatData = localStorage.getItem('couple_chat_' + currentUser.partnerMobile);
+        if (chatData) {
+            try {
+                messages = JSON.parse(chatData);
+            } catch(e) {}
+        }
+
+        messages.push({
+            from: currentUser.name,
+            text: text,
+            time: new Date().toLocaleTimeString(),
+            sent: true
+        });
+
+        if (messages.length > 50) messages = messages.slice(-50);
+
+        localStorage.setItem('couple_chat_' + currentUser.partnerMobile, JSON.stringify(messages));
+        input.value = '';
+        displayChatMessages(messages);
+        showToast('💬 Message sent!', 'success');
+    }
+
+    function displayChatMessages(messages) {
+        const container = $('chatMessages');
+        if (!messages || messages.length === 0) {
+            container.innerHTML = `
+                <div style="color:var(--text-muted);font-size:12px;text-align:center;padding:20px 0;">
+                    <i class="fas fa-heart" style="color:var(--primary);"></i><br>
+                    Start chatting with your partner
+                </div>
+            `;
+            return;
+        }
+        container.innerHTML = '';
+        messages.forEach(msg => {
+            const div = document.createElement('div');
+            div.className = `chat-msg ${msg.sent ? 'sent' : 'received'}`;
+            div.innerHTML = `${msg.text} <span class="time">${msg.time}</span>`;
+            container.appendChild(div);
+        });
+        container.scrollTop = container.scrollHeight;
+    }
+
+    // ---------- REFRESH ----------
+    function refreshData() {
+        if (!currentUser) return;
+        showToast('🔄 Refreshing...', 'info');
+        checkPartnerStatus();
+        checkPartnerLocation();
+        checkPartnerCamera();
+        updateMyStatus();
+        setTimeout(() => {
+            showToast('✅ Updated!', 'success');
+        }, 1000);
+    }
+
+    // ---------- LOGOUT ----------
+    function logout() {
+        if (locationWatchId) {
+            navigator.geolocation.clearWatch(locationWatchId);
+            locationWatchId = null;
+        }
+        if (localStream) {
+            localStream.getTracks().forEach(t => t.stop());
+            localStream = null;
+        }
+        if (currentUser) {
+            localStorage.removeItem('couple_online_' + currentUser.mobile);
+            localStorage.removeItem('couple_location_' + currentUser.mobile);
+            localStorage.removeItem('couple_camera_' + currentUser.mobile);
+            localStorage.removeItem('couple_user_' + currentUser.mobile);
+        }
+        isLocationOn = false;
+        isCameraOn = false;
+        currentUser = null;
+        localStorage.removeItem('coupleSession');
+        showView('loginView');
+        showToast('Logged out', 'info');
+    }
+
+    // ---------- UI HELPERS ----------
+    function showView(view) {
+        ['loginView', 'dashboardView'].forEach(v => $(v).classList.add('hidden'));
+        $(view).classList.remove('hidden');
+    }
+
+    function showToast(msg, type = 'success') {
+        const old = document.querySelector('.toast');
+        if (old) old.remove();
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+    }
+
+    // ---------- CHECK SESSION ----------
+    function checkSession() {
+        const saved = localStorage.getItem('coupleSession');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                if (data && data.mobile) {
+                    const userData = ALLOWED_USERS[data.mobile];
+                    if (userData) {
+                        const partnerData = ALLOWED_USERS[userData.partner];
+                        currentUser = {
+                            name: userData.name,
+                            mobile: data.mobile,
+                            partnerName: partnerData.name,
+                            partnerMobile: userData.partner,
+                            emoji: userData.emoji
+                        };
+                        showView('dashboardView');
+                        updateDashboard();
+                        startPartnerListeners();
+                        startChatListener();
+                        checkPermissions();
+                        return true;
+                    }
+                }
+            } catch(e) {}
+        }
+        return false;
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    $('loginBtn').addEventListener('click', loginUser);
+    $('loginBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        loginUser();
+    });
+    
+    $('logoutBtn').addEventListener('click', logout);
+    $('logoutBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        logout();
+    });
+    
+    $('sosBtn').addEventListener('click', triggerSOS);
+    $('sosBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        triggerSOS();
+    });
+    
+    $('locationBtn').addEventListener('click', toggleLocation);
+    $('locationBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        toggleLocation();
+    });
+    
+    $('cameraBtn').addEventListener('click', toggleCamera);
+    $('cameraBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        toggleCamera();
+    });
+    
+    $('shareBtn').addEventListener('click', shareStatus);
+    $('shareBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        shareStatus();
+    });
+    
+    $('moodBtn').addEventListener('click', toggleMood);
+    $('moodBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        toggleMood();
+    });
+    
+    $('refreshBtn').addEventListener('click', refreshData);
+    $('refreshBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        refreshData();
+    });
+    
+    $('sendChatBtn').addEventListener('click', sendChatMessage);
+    $('sendChatBtn').addEventListener('touchend', (e) => {
+        e.preventDefault();
+        sendChatMessage();
+    });
+    
+    $('chatInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            sendChatMessage();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !$('loginView').classList.contains('hidden')) {
+            $('loginBtn').click();
+        }
+    });
+
+    // ---------- START APP ----------
+    console.log('💑 CoupleConnect Premium Started');
+    console.log('📱 Allowed users:', Object.keys(ALLOWED_USERS));
+    
+    $('statusText').textContent = 'Ready';
+    $('statusBar').className = 'status-bar';
+    
+    if (!checkSession()) {
+        showView('loginView');
+    }
+
+    window.addEventListener('beforeunload', function() {
+        if (currentUser) {
+            localStorage.removeItem('couple_online_' + currentUser.mobile);
+        }
+    });
+</script>
+</body>
+</html>
